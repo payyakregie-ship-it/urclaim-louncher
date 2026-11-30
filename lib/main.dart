@@ -1,18 +1,13 @@
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:android_intent_plus/android_intent.dart';
+
+const Color red = Color(0xFFFF1744);
+const Color darkBackground = Color(0xFF101010);
+const String geometryDashPackage = 'com.robtopx.geometryjump';
 
 void main() {
   runApp(const UrclaimApp());
 }
-
-const red = Color(0xFFFF2020);
-const background = Color(0xFF090909);
-const panel = Color(0xFF1B1B1B);
-const darkRed = Color(0xFF650000);
-
-const geometryDashPackage = 'com.robtopx.geometryjump';
 
 class UrclaimApp extends StatelessWidget {
   const UrclaimApp({super.key});
@@ -24,32 +19,37 @@ class UrclaimApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
+        scaffoldBackgroundColor: darkBackground,
         colorScheme: ColorScheme.fromSeed(
           seedColor: red,
           brightness: Brightness.dark,
         ),
-        scaffoldBackgroundColor: background,
         appBarTheme: const AppBarTheme(
-          backgroundColor: panel,
+          backgroundColor: Color(0xFF181818),
           foregroundColor: Colors.white,
         ),
         useMaterial3: true,
       ),
-      home: const DownloadCheckScreen(),
+      home: const StartupPage(),
     );
   }
 }
 
+// --------------------------------------------------
+// GEOMETRY DASH LAUNCHER
+// --------------------------------------------------
+
 Future<bool> launchGeometryDash() async {
   try {
-    const intent = AndroidIntent(
+    final intent = AndroidIntent(
       action: 'android.intent.action.MAIN',
       category: 'android.intent.category.LAUNCHER',
       package: geometryDashPackage,
     );
+
     await intent.launch();
     return true;
-  } catch (_) {
+  } catch (e) {
     return false;
   }
 }
@@ -58,228 +58,257 @@ void showMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(message),
-      backgroundColor: darkRed,
+      backgroundColor: red,
     ),
   );
 }
 
-class DownloadCheckScreen extends StatelessWidget {
-  const DownloadCheckScreen({super.key});
+// --------------------------------------------------
+// STARTUP PAGE
+// --------------------------------------------------
+
+class StartupPage extends StatelessWidget {
+  const StartupPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(25),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.verified_user, size: 85, color: red),
+              const SizedBox(height: 25),
+              const Text(
+                'WELCOME TO URCLAIM',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 27,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 15),
+              const Text(
+                'Did you download this from the real URCLAIM.COM?',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 17),
+              ),
+              const SizedBox(height: 30),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: red,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.all(16),
+                  ),
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const WelcomePage(),
+                      ),
+                    );
+                  },
+                  child: const Text('YES, CONTINUE'),
+                ),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const WarningPage(),
+                      ),
+                    );
+                  },
+                  child: const Text('NO'),
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'This screen is a confirmation prompt. It does not verify where the APK came from.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// --------------------------------------------------
+// WARNING PAGE
+// --------------------------------------------------
+
+class WarningPage extends StatelessWidget {
+  const WarningPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(25),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.warning_amber, color: red, size: 90),
+              const SizedBox(height: 20),
+              const Text(
+                'UNOFFICIAL DOWNLOAD',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 27,
+                  fontWeight: FontWeight.bold,
+                  color: red,
+                ),
+              ),
+              const SizedBox(height: 15),
+              const Text(
+                'Make sure you download URCLAIM from the official website. Unofficial APK files may be unsafe.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 25),
+              const Text(
+                'PLAY IF YOU DARE!',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 25),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: red,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const StartupPage(),
+                    ),
+                  );
+                },
+                child: const Text('GO BACK'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// --------------------------------------------------
+// WELCOME PAGE
+// --------------------------------------------------
+
+class WelcomePage extends StatelessWidget {
+  const WelcomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
         width: double.infinity,
+        padding: const EdgeInsets.all(25),
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [darkRed, background, background],
+            colors: [
+              Color(0xFF35000D),
+              Color(0xFF101010),
+              Color(0xFF101010),
+            ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
         ),
-        child: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(25),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.hexagon, size: 100, color: red),
-                  const SizedBox(height: 25),
-                  const Text(
-                    'URCLAIM LAUNCHER',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 27,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 2,
-                    ),
-                  ),
-                  const SizedBox(height: 30),
-                  const Text(
-                    'Did you download this from the real URCLAIM.COM?',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 19),
-                  ),
-                  const SizedBox(height: 35),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const WelcomeScreen(),
-                          ),
-                        );
-                      },
-                      child: const Text('YES'),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const WarningScreen(),
-                          ),
-                        );
-                      },
-                      child: const Text('NO'),
-                    ),
-                  ),
-                ],
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.extension, size: 100, color: red),
+            const SizedBox(height: 25),
+            const Text(
+              'WELCOME TO URCLAIM!',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class WarningScreen extends StatelessWidget {
-  const WarningScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(25),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(
-                  Icons.shield_outlined,
-                  color: Colors.orangeAccent,
-                  size: 90,
-                ),
-                const SizedBox(height: 25),
-                const Text(
-                  'UNOFFICIAL DOWNLOAD',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.orangeAccent,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  'Get it from the real URCLAIM.COM website!',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 19),
-                ),
-                const SizedBox(height: 15),
-                const Text(
-                  'Unofficial downloads could contain harmful files or malware.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70),
-                ),
-                const SizedBox(height: 25),
-                const Text(
-                  'PLAY IF YOU DARE!',
-                  style: TextStyle(
-                    fontSize: 25,
-                    color: red,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 30),
-                FilledButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('GO BACK'),
-                ),
-              ],
+            const SizedBox(height: 12),
+            const Text(
+              'GEODE ALTERNATIVE',
+              style: TextStyle(
+                color: red,
+                fontSize: 21,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(25),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.hexagon, size: 100, color: red),
-                const SizedBox(height: 25),
-                const Text(
-                  'WELCOME TO URCLAIM!',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 27,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'GEODE ALTERNATIVE',
-                  style: TextStyle(
-                    color: red,
-                    letterSpacing: 3,
-                  ),
-                ),
-                const SizedBox(height: 25),
-                const Text(
-                  'CREATE. CUSTOMIZE. SHARE.',
-                  style: TextStyle(color: Colors.white70),
-                ),
-                const SizedBox(height: 40),
-                const Text(
-                  'Make sure to subscribe to my channel!',
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 30),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const LauncherScreen(),
-                        ),
-                      );
-                    },
-                    child: const Text('CONTINUE'),
-                  ),
-                ),
-              ],
+            const SizedBox(height: 20),
+            const Text(
+              'CREATE. CUSTOMIZE. SHARE.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16),
             ),
-          ),
+            const SizedBox(height: 35),
+            const Text(
+              'Make sure to subscribe to my channel!',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white70),
+            ),
+            const SizedBox(height: 30),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: red,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.all(17),
+                ),
+                onPressed: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const DashboardPage(),
+                    ),
+                  );
+                },
+                child: const Text('CONTINUE'),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class LauncherScreen extends StatefulWidget {
-  const LauncherScreen({super.key});
+// --------------------------------------------------
+// DASHBOARD
+// --------------------------------------------------
+
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({super.key});
 
   @override
-  State<LauncherScreen> createState() => _LauncherScreenState();
+  State<DashboardPage> createState() => _DashboardPageState();
 }
 
-class _LauncherScreenState extends State<LauncherScreen> {
-  int selectedTab = 0;
+class _DashboardPageState extends State<DashboardPage> {
+  int selectedIndex = 0;
 
-  final pages = const [
+  final List<Widget> pages = const [
     HomePage(),
     ModStorePage(),
     AICreatorPage(),
@@ -288,7 +317,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     AccountPage(),
   ];
 
-  final titles = [
+  final List<String> titles = const [
     'URCLAIM HOME',
     'MOD STORE',
     'AI CREATOR',
@@ -297,99 +326,121 @@ class _LauncherScreenState extends State<LauncherScreen> {
     'ACCOUNT',
   ];
 
-  Future<void> confirmExit() async {
-    final shouldExit = await showDialog<bool>(
+  void showExitDialog() {
+    showDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: panel,
-        title: const Text('EVERYTHING IS ALL RIGHT!'),
-        content: const Text(
-          'Thanks for using URCLAIM LAUNCHER. '
-          'Unsaved changes may be lost.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('CANCEL'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('EXIT'),
-          ),
-        ],
-      ),
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFF202020),
+          title: const Text('EVERYTHING IS ALL RIGHT!'),
+          content: const Text('Do you want to exit URCLAIM LAUNCHER?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('CANCEL'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: red,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                showMessage(context, 'You can now close the app.');
+              },
+              child: const Text('EXIT'),
+            ),
+          ],
+        );
+      },
     );
-
-    if (shouldExit == true) {
-      SystemNavigator.pop();
-    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) confirmExit();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: panel,
-          title: Text(titles[selectedTab]),
-          actions: [
-            IconButton(
-              tooltip: 'Exit',
-              onPressed: confirmExit,
-              icon: const Icon(Icons.close),
-            ),
-          ],
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          titles[selectedIndex],
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        body: IndexedStack(
-          index: selectedTab,
-          children: pages,
-        ),
-        bottomNavigationBar: NavigationBar(
-          backgroundColor: panel,
-          indicatorColor: darkRed,
-          selectedIndex: selectedTab,
-          onDestinationSelected: (index) {
-            setState(() => selectedTab = index);
-          },
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home, color: red),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.store_outlined),
-              label: 'Mods',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.auto_awesome),
-              label: 'AI',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.folder_outlined),
-              label: 'My Mods',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.people_outline),
-              label: 'Community',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.account_circle_outlined),
-              label: 'Account',
-            ),
-          ],
-        ),
+        actions: [
+          IconButton(
+            tooltip: 'Exit',
+            onPressed: showExitDialog,
+            icon: const Icon(Icons.exit_to_app),
+          ),
+        ],
+      ),
+      body: IndexedStack(
+        index: selectedIndex,
+        children: pages,
+      ),
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: const Color(0xFF191919),
+        selectedIndex: selectedIndex,
+        indicatorColor: red.withValues(alpha: 0.25),
+        onDestinationSelected: (index) {
+          setState(() {
+            selectedIndex = index;
+          });
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home, color: red),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.storefront_outlined),
+            selectedIcon: Icon(Icons.storefront, color: red),
+            label: 'Store',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.auto_awesome_outlined),
+            selectedIcon: Icon(Icons.auto_awesome, color: red),
+            label: 'AI',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.extension_outlined),
+            selectedIcon: Icon(Icons.extension, color: red),
+            label: 'My Mods',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people_outline),
+            selectedIcon: Icon(Icons.people, color: red),
+            label: 'Community',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person, color: red),
+            label: 'Account',
+          ),
+        ],
       ),
     );
   }
 }
 
+// --------------------------------------------------
+// HOME PAGE
+// --------------------------------------------------
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+
+  Future<void> openGame(BuildContext context) async {
+    final opened = await launchGeometryDash();
+
+    if (!context.mounted) return;
+
+    showMessage(
+      context,
+      opened
+          ? 'Opening Geometry Dash...'
+          : 'Could not open Geometry Dash. Check that it is installed.',
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -399,88 +450,102 @@ class HomePage extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [darkRed, panel],
-            ),
-            borderRadius: BorderRadius.circular(20),
+            color: const Color(0xFF26000A),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: red),
           ),
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.hexagon, size: 55, color: red),
-              SizedBox(height: 15),
               Text(
-                'WELCOME BACK!',
+                'URCLAIM LAUNCHER',
                 style: TextStyle(
-                  fontSize: 24,
+                  fontSize: 25,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               SizedBox(height: 8),
               Text('Your Geometry Dash modding workspace.'),
+              SizedBox(height: 12),
+              Text(
+                'CREATE. CUSTOMIZE. SHARE.',
+                style: TextStyle(
+                  color: red,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
         ),
-        const SizedBox(height: 20),
-        const Text(
-          'GEOMETRY DASH',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 12),
-        const GameLaunchButton(),
         const SizedBox(height: 25),
         const Text(
-          'QUICK ACCESS',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          'PLAY GEOMETRY DASH',
+          style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          color: const Color(0xFF202020),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                IconButton(
+                  iconSize: 85,
+                  tooltip: 'Open Geometry Dash',
+                  onPressed: () => openGame(context),
+                  icon: const Icon(
+                    Icons.sports_esports,
+                    color: red,
+                  ),
+                ),
+                const Text(
+                  'GEOMETRY DASH',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: red,
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: () => openGame(context),
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('PLAY GAME'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 25),
+        const Text(
+          'EXPLORE URCLAIM',
+          style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         const FeatureCard(
           icon: Icons.store,
           title: 'Mod Store',
-          description: 'Explore available mods.',
+          description: 'Explore the mod list.',
         ),
         const FeatureCard(
           icon: Icons.auto_awesome,
           title: 'AI Creator',
-          description: 'Plan your next mod.',
+          description: 'Describe a mod idea.',
         ),
         const FeatureCard(
-          icon: Icons.folder,
+          icon: Icons.extension,
           title: 'My Mods',
-          description: 'View your projects.',
+          description: 'View your saved mod ideas.',
+        ),
+        const SizedBox(height: 20),
+        const Text(
+          'Note: These are launcher interface features. Actual mod installation and loading require a compatible mod-loading system.',
+          style: TextStyle(color: Colors.white54, fontSize: 12),
         ),
       ],
-    );
-  }
-}
-
-class GameLaunchButton extends StatelessWidget {
-  const GameLaunchButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: FilledButton.icon(
-        style: FilledButton.styleFrom(
-          backgroundColor: red,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 18),
-        ),
-        onPressed: () async {
-          final opened = await launchGeometryDash();
-          if (!context.mounted) return;
-
-          showMessage(
-            context,
-            opened
-                ? 'Opening Geometry Dash...'
-                : 'Could not open Geometry Dash. Make sure it is installed.',
-          );
-        },
-        icon: const Icon(Icons.play_arrow),
-        label: const Text('PLAY GEOMETRY DASH'),
-      ),
     );
   }
 }
@@ -500,16 +565,22 @@ class FeatureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: panel,
+      color: const Color(0xFF202020),
       child: ListTile(
-        leading: Icon(icon, color: red, size: 30),
-        title: Text(title),
+        leading: Icon(icon, color: red, size: 32),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         subtitle: Text(description),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 15),
       ),
     );
   }
 }
+
+// --------------------------------------------------
+// MOD STORE
+// --------------------------------------------------
 
 class ModStorePage extends StatefulWidget {
   const ModStorePage({super.key});
@@ -519,16 +590,14 @@ class ModStorePage extends StatefulWidget {
 }
 
 class _ModStorePageState extends State<ModStorePage> {
-  final searchController = TextEditingController();
+  final TextEditingController searchController = TextEditingController();
 
-  final mods = [
+  final List<String> mods = [
     'DEMO DEMO DEMO',
     'Auto Deco',
-    'Level Tools',
+    'Impossible Layout List',
+    'Frame Perfect Counter',
     'Practice Helper',
-    'Custom Icons',
-    'Editor Enhancements',
-    'Color Tools',
   ];
 
   @override
@@ -539,7 +608,7 @@ class _ModStorePageState extends State<ModStorePage> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = mods
+    final filteredMods = mods
         .where(
           (mod) => mod.toLowerCase().contains(
                 searchController.text.toLowerCase(),
@@ -558,145 +627,47 @@ class _ModStorePageState extends State<ModStorePage> {
               hintText: 'Search mods...',
               prefixIcon: const Icon(Icons.search, color: red),
               filled: true,
-              fillColor: panel,
+              fillColor: const Color(0xFF202020),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(15),
-                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.circular(14),
               ),
             ),
           ),
         ),
         Expanded(
-          child: filtered.isEmpty
-              ? const Center(child: Text('No matching mods found.'))
+          child: filteredMods.isEmpty
+              ? const Center(child: Text('No mods found.'))
               : ListView.builder(
-                  itemCount: filtered.length,
+                  itemCount: filteredMods.length,
                   itemBuilder: (context, index) {
-                    final isDemo =
-                        filtered[index] == 'DEMO DEMO DEMO';
-
                     return Card(
-                      color: panel,
+                      color: const Color(0xFF202020),
                       margin: const EdgeInsets.symmetric(
                         horizontal: 16,
-                        vertical: 5,
+                        vertical: 6,
                       ),
                       child: ListTile(
                         leading: const Icon(
                           Icons.extension,
                           color: red,
+                          size: 32,
                         ),
-                        title: Text(filtered[index]),
-                        subtitle: Text(
-                          isDemo
-                              ? 'Pre-installed demo listing'
-                              : 'Demo listing - download not connected',
+                        title: Text(
+                          filteredMods[index],
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                        trailing: const Icon(Icons.info_outline),
+                        subtitle: const Text('Demo listing'),
+                        trailing: const Icon(
+                          Icons.info_outline,
+                          color: Colors.white70,
+                        ),
+                        onTap: () {
+                          showMessage(
+                            context,
+                            'This is a demo listing. Downloads are not connected yet.',
+                          );
+                        },
                       ),
-                    );
-                  },
-                ),
-        ),
-      ],
-    );
-  }
-}
-
-class AICreatorPage extends StatefulWidget {
-  const AICreatorPage({super.key});
-
-  @override
-  State<AICreatorPage> createState() => _AICreatorPageState();
-}
-
-class _AICreatorPageState extends State<AICreatorPage> {
-  final promptController = TextEditingController();
-
-  String message = 'Describe the mod you want to create.';
-
-  @override
-  void dispose() {
-    promptController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Icon(Icons.auto_awesome, size: 65, color: red),
-        const SizedBox(height: 15),
-        const Text(
-          'URCLAIM AI CREATOR',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 20),
-        TextField(
-          controller: promptController,
-          minLines: 4,
-          maxLines: 7,
-          decoration: const InputDecoration(
-            filled: true,
-            fillColor: panel,
-            hintText: 'Example: Create a new editor tool...',
-            border: OutlineInputBorder(),
-          ),
-        ),
-        const SizedBox(height: 15),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(backgroundColor: red),
-          onPressed: () {
-            setState(() {
-              message = promptController.text.trim().isEmpty
-                  ? 'Please enter a prompt.'
-                  : 'AI service is not connected yet. Your prompt has not been generated.';
-            });
-          },
-          icon: const Icon(Icons.auto_awesome),
-          label: const Text('GENERATE MOD'),
-        ),
-        const SizedBox(height: 20),
-        Card(
-          color: panel,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(message),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class MyModsPage extends StatelessWidget {
-  const MyModsPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Icon(Icons.folder_open, size: 75, color: red),
-        const SizedBox(height: 20),
-        const Text(
-          'MY MODS',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        const SizedBox(height: 20),
-        Card(
-          color: panel,
-          child: const ListTile(
-            leading: Icon(Icons.extension, color: red),
-            title: Text('DEMO DEMO DEMO'),
-            subtitle: Text('Pre-installed demo mod'),
-            trailing: Icon(Icons.check_circle, color: Colors.green),
-          ),
-        ),
-        const S
+                
