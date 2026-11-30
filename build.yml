@@ -1,5 +1,4 @@
 
-
 name: Build URCLAIM LAUNCHER APK
 
 on:
@@ -13,21 +12,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Setup Flutter
+      - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
 
-      - name: Check Flutter
+      - name: Check Flutter installation
         run: flutter --version
 
-      - name: Get dependencies
+      - name: Generate Android project files
+        run: flutter create --platforms=android .
+
+      - name: Install dependencies
         run: flutter pub get
 
-      - name: Build APK
+      - name: Analyze source code
+        run: flutter analyze
+
+      - name: Build Android APK
         run: flutter build apk --release
 
       - name: Upload APK
@@ -35,4 +41,5 @@ jobs:
         with:
           name: URCLAIM-LAUNCHER-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
           
