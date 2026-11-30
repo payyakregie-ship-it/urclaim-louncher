@@ -1,14 +1,18 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:android_intent_plus/android_intent.dart';
 
 void main() {
   runApp(const UrclaimApp());
 }
 
-const purple = Color(0xFF9147FF);
-const background = Color(0xFF100D20);
-const panel = Color(0xFF211936);
+const red = Color(0xFFFF2020);
+const background = Color(0xFF090909);
+const panel = Color(0xFF1B1B1B);
+const darkRed = Color(0xFF650000);
+
+const geometryDashPackage = 'com.robtopx.geometryjump';
 
 class UrclaimApp extends StatelessWidget {
   const UrclaimApp({super.key});
@@ -21,15 +25,42 @@ class UrclaimApp extends StatelessWidget {
       theme: ThemeData(
         brightness: Brightness.dark,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: purple,
+          seedColor: red,
           brightness: Brightness.dark,
         ),
         scaffoldBackgroundColor: background,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: panel,
+          foregroundColor: Colors.white,
+        ),
         useMaterial3: true,
       ),
       home: const DownloadCheckScreen(),
     );
   }
+}
+
+Future<bool> launchGeometryDash() async {
+  try {
+    const intent = AndroidIntent(
+      action: 'android.intent.action.MAIN',
+      category: 'android.intent.category.LAUNCHER',
+      package: geometryDashPackage,
+    );
+    await intent.launch();
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+void showMessage(BuildContext context, String message) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(message),
+      backgroundColor: darkRed,
+    ),
+  );
 }
 
 class DownloadCheckScreen extends StatelessWidget {
@@ -42,7 +73,7 @@ class DownloadCheckScreen extends StatelessWidget {
         width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF291052), background],
+            colors: [darkRed, background, background],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -54,7 +85,7 @@ class DownloadCheckScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.hexagon, size: 100, color: purple),
+                  const Icon(Icons.hexagon, size: 100, color: red),
                   const SizedBox(height: 25),
                   const Text(
                     'URCLAIM LAUNCHER',
@@ -132,7 +163,6 @@ class WarningScreen extends StatelessWidget {
                 const SizedBox(height: 25),
                 const Text(
                   'UNOFFICIAL DOWNLOAD',
-                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -156,7 +186,7 @@ class WarningScreen extends StatelessWidget {
                   'PLAY IF YOU DARE!',
                   style: TextStyle(
                     fontSize: 25,
-                    color: Colors.redAccent,
+                    color: red,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -187,7 +217,7 @@ class WelcomeScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.hexagon, size: 100, color: purple),
+                const Icon(Icons.hexagon, size: 100, color: red),
                 const SizedBox(height: 25),
                 const Text(
                   'WELCOME TO URCLAIM!',
@@ -201,7 +231,7 @@ class WelcomeScreen extends StatelessWidget {
                 const Text(
                   'GEODE ALTERNATIVE',
                   style: TextStyle(
-                    color: Color(0xFFB98AFF),
+                    color: red,
                     letterSpacing: 3,
                   ),
                 ),
@@ -255,6 +285,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     AICreatorPage(),
     MyModsPage(),
     CommunityPage(),
+    AccountPage(),
   ];
 
   final titles = [
@@ -263,6 +294,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     'AI CREATOR',
     'MY MODS',
     'COMMUNITY',
+    'ACCOUNT',
   ];
 
   Future<void> confirmExit() async {
@@ -273,7 +305,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
         title: const Text('EVERYTHING IS ALL RIGHT!'),
         content: const Text(
           'Thanks for using URCLAIM LAUNCHER. '
-          'Saved projects will stay safe. Unsaved changes may be lost.',
+          'Unsaved changes may be lost.',
         ),
         actions: [
           TextButton(
@@ -308,7 +340,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
             IconButton(
               tooltip: 'Exit',
               onPressed: confirmExit,
-              icon: const Icon(Icons.exit_to_app),
+              icon: const Icon(Icons.close),
             ),
           ],
         ),
@@ -317,6 +349,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
           children: pages,
         ),
         bottomNavigationBar: NavigationBar(
+          backgroundColor: panel,
+          indicatorColor: darkRed,
           selectedIndex: selectedTab,
           onDestinationSelected: (index) {
             setState(() => selectedTab = index);
@@ -324,6 +358,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           destinations: const [
             NavigationDestination(
               icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home, color: red),
               label: 'Home',
             ),
             NavigationDestination(
@@ -341,6 +376,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
             NavigationDestination(
               icon: Icon(Icons.people_outline),
               label: 'Community',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.account_circle_outlined),
+              label: 'Account',
             ),
           ],
         ),
@@ -361,14 +400,14 @@ class HomePage extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF54249A), Color(0xFF211936)],
+              colors: [darkRed, panel],
             ),
             borderRadius: BorderRadius.circular(20),
           ),
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.hexagon, size: 55),
+              Icon(Icons.hexagon, size: 55, color: red),
               SizedBox(height: 15),
               Text(
                 'WELCOME BACK!',
@@ -383,6 +422,13 @@ class HomePage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
+        const Text(
+          'GEOMETRY DASH',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 12),
+        const GameLaunchButton(),
+        const SizedBox(height: 25),
         const Text(
           'QUICK ACCESS',
           style: TextStyle(fontWeight: FontWeight.bold),
@@ -403,23 +449,38 @@ class HomePage extends StatelessWidget {
           title: 'My Mods',
           description: 'View your projects.',
         ),
-        const SizedBox(height: 15),
-        const Text(
-          'GEOMETRY DASH',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 10),
-        const Card(
-          color: panel,
-          child: ListTile(
-            leading: Icon(Icons.videogame_asset, color: purple),
-            title: Text('Game integration'),
-            subtitle: Text(
-              'Game detection and launching are not connected yet.',
-            ),
-          ),
-        ),
       ],
+    );
+  }
+}
+
+class GameLaunchButton extends StatelessWidget {
+  const GameLaunchButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton.icon(
+        style: FilledButton.styleFrom(
+          backgroundColor: red,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 18),
+        ),
+        onPressed: () async {
+          final opened = await launchGeometryDash();
+          if (!context.mounted) return;
+
+          showMessage(
+            context,
+            opened
+                ? 'Opening Geometry Dash...'
+                : 'Could not open Geometry Dash. Make sure it is installed.',
+          );
+        },
+        icon: const Icon(Icons.play_arrow),
+        label: const Text('PLAY GEOMETRY DASH'),
+      ),
     );
   }
 }
@@ -441,7 +502,7 @@ class FeatureCard extends StatelessWidget {
     return Card(
       color: panel,
       child: ListTile(
-        leading: Icon(icon, color: purple, size: 30),
+        leading: Icon(icon, color: red, size: 30),
         title: Text(title),
         subtitle: Text(description),
         trailing: const Icon(Icons.arrow_forward_ios, size: 15),
@@ -461,6 +522,7 @@ class _ModStorePageState extends State<ModStorePage> {
   final searchController = TextEditingController();
 
   final mods = [
+    'DEMO DEMO DEMO',
     'Auto Deco',
     'Level Tools',
     'Practice Helper',
@@ -494,7 +556,7 @@ class _ModStorePageState extends State<ModStorePage> {
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               hintText: 'Search mods...',
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const Icon(Icons.search, color: red),
               filled: true,
               fillColor: panel,
               border: OutlineInputBorder(
@@ -510,6 +572,9 @@ class _ModStorePageState extends State<ModStorePage> {
               : ListView.builder(
                   itemCount: filtered.length,
                   itemBuilder: (context, index) {
+                    final isDemo =
+                        filtered[index] == 'DEMO DEMO DEMO';
+
                     return Card(
                       color: panel,
                       margin: const EdgeInsets.symmetric(
@@ -519,11 +584,13 @@ class _ModStorePageState extends State<ModStorePage> {
                       child: ListTile(
                         leading: const Icon(
                           Icons.extension,
-                          color: purple,
+                          color: red,
                         ),
                         title: Text(filtered[index]),
-                        subtitle: const Text(
-                          'Demo listing - no download available yet',
+                        subtitle: Text(
+                          isDemo
+                              ? 'Pre-installed demo listing'
+                              : 'Demo listing - download not connected',
                         ),
                         trailing: const Icon(Icons.info_outline),
                       ),
@@ -545,6 +612,7 @@ class AICreatorPage extends StatefulWidget {
 
 class _AICreatorPageState extends State<AICreatorPage> {
   final promptController = TextEditingController();
+
   String message = 'Describe the mod you want to create.';
 
   @override
@@ -558,7 +626,7 @@ class _AICreatorPageState extends State<AICreatorPage> {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Icon(Icons.auto_awesome, size: 65, color: purple),
+        const Icon(Icons.auto_awesome, size: 65, color: red),
         const SizedBox(height: 15),
         const Text(
           'URCLAIM AI CREATOR',
@@ -579,10 +647,11 @@ class _AICreatorPageState extends State<AICreatorPage> {
         ),
         const SizedBox(height: 15),
         FilledButton.icon(
+          style: FilledButton.styleFrom(backgroundColor: red),
           onPressed: () {
             setState(() {
               message = promptController.text.trim().isEmpty
-                  ? "AI doesn't understand. Please add another prompt."
+                  ? 'Please enter a prompt.'
                   : 'AI service is not connected yet. Your prompt has not been generated.';
             });
           },
@@ -607,61 +676,27 @@ class MyModsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(25),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.folder_open, size: 75, color: purple),
-            SizedBox(height: 20),
-            Text(
-              'MY MODS',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 10),
-            Text(
-              'Your created projects will appear here when project storage is added.',
-              textAlign: TextAlign.center,
-            ),
-          ],
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        const Icon(Icons.folder_open, size: 75, color: red),
+        const SizedBox(height: 20),
+        const Text(
+          'MY MODS',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
         ),
-      ),
-    );
-  }
-}
-
-class CommunityPage extends StatelessWidget {
-  const CommunityPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(25),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.people, size: 75, color: purple),
-            SizedBox(height: 20),
-            Text(
-              'URCLAIM COMMUNITY',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 10),
-            Text(
-              'Community posts and collaboration features will appear here after a server is connected.',
-              textAlign: TextAlign.center,
-            ),
-          ],
+        const SizedBox(height: 20),
+        Card(
+          color: panel,
+          child: const ListTile(
+            leading: Icon(Icons.extension, color: red),
+            title: Text('DEMO DEMO DEMO'),
+            subtitle: Text('Pre-installed demo mod'),
+            trailing: Icon(Icons.check_circle, color: Colors.green),
+          ),
         ),
-      ),
-    );
-  }
-}
+        const S
