@@ -637,28 +637,29 @@ class _AICreatorPageState extends State<AICreatorPage> {
   }
 }
 
-// MY MODS
+
+ // MY MODS
 class MyModsPage extends StatelessWidget {
   const MyModsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const ListView(
-      padding: EdgeInsets.all(18),
+    return ListView(
+      padding: const EdgeInsets.all(18),
       children: [
-        Icon(Icons.extension, color: urclaimRed, size: 75),
-        SizedBox(height: 16),
-        Text(
+        const Icon(Icons.extension, color: urclaimRed, size: 75),
+        const SizedBox(height: 16),
+        const Text(
           'MY MODS',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
         Card(
           child: ListTile(
-            leading: Icon(Icons.extension, color: urclaimRed),
-            title: Text('No installed mods yet'),
-            subtitle: Text(
+            leading: const Icon(Icons.extension, color: urclaimRed),
+            title: const Text('No installed mods yet'),
+            subtitle: const Text(
               'Installed mods will appear here when installation is implemented.',
             ),
           ),
@@ -667,6 +668,89 @@ class MyModsPage extends StatelessWidget {
     );
   }
 }
+
+// COMMUNITY
+class CommunityPage extends StatelessWidget {
+  const CommunityPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        const Icon(Icons.people, color: urclaimRed, size: 75),
+        const SizedBox(height: 16),
+        const Text(
+          'URCLAIM COMMUNITY',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 20),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.forum, color: urclaimRed),
+            title: const Text('Community'),
+            subtitle: const Text(
+              'Community posts and chat are not connected yet.',
+            ),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.campaign, color: urclaimRed),
+            title: const Text('Announcements'),
+            subtitle: const Text('Updates will appear here.'),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ACCOUNT
+class AccountPage extends StatelessWidget {
+  const AccountPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        const Icon(Icons.account_circle, color: urclaimRed, size: 85),
+        const SizedBox(height: 16),
+        const Text(
+          'URCLAIM ACCOUNT',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 20),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.person, color: urclaimRed),
+            title: const Text('Guest Account'),
+            subtitle: const Text('Account login is not connected yet.'),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.info_outline, color: urclaimRed),
+            title: const Text('About URCLAIM'),
+            subtitle: const Text(
+              'URCLAIM LAUNCHER is an independent project.',
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        const Text(
+          'URCLAIM is not affiliated with or endorsed by Geometry Dash or Geode.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.white54, fontSize: 12),
+        ),
+      ],
+    );
+  }
+}
+
 
 // COMMUNITY
 class CommunityPage extends StatelessWidget {
