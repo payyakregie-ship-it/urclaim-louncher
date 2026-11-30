@@ -1,4 +1,5 @@
 
+
 name: Build URCLAIM LAUNCHER APK
 
 on:
@@ -12,13 +13,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get source code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Flutter
+      - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+
+      - name: Check Flutter
+        run: flutter --version
 
       - name: Get dependencies
         run: flutter pub get
