@@ -1,7 +1,7 @@
 
 name: yourclaimlauncher
-description: URCLAIM LAUNCHER - AI-powered Geometry Dash modding platform
-publish_to: none
+description: URCLAIM LAUNCHER - Geometry Dash modding platform
+publish_to: 'none'
 
 version: 1.0.0+1
 
@@ -11,10 +11,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-  image_picker: ^1.1.2
-  http: ^1.2.2
-  shared_preferences: ^2.3.2
 
 dev_dependencies:
   flutter_test:
