@@ -32,7 +32,6 @@ class UrclaimApp extends StatelessWidget {
   }
 }
 
-// Open the installed Geometry Dash app.
 Future<bool> launchGeometryDash() async {
   try {
     final intent = AndroidIntent(
@@ -56,7 +55,7 @@ void showMessage(BuildContext context, String message) {
   );
 }
 
-// STARTUP
+// STARTUP PAGE
 class StartupPage extends StatelessWidget {
   const StartupPage({super.key});
 
@@ -69,12 +68,19 @@ class StartupPage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.verified_user, size: 85, color: urclaimRed),
+              const Icon(
+                Icons.verified_user,
+                color: urclaimRed,
+                size: 85,
+              ),
               const SizedBox(height: 24),
               const Text(
                 'WELCOME TO URCLAIM',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 27,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -85,10 +91,6 @@ class StartupPage extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: urclaimRed,
-                    foregroundColor: Colors.white,
-                  ),
                   onPressed: () {
                     Navigator.pushReplacement(
                       context,
@@ -111,11 +113,12 @@ class StartupPage extends StatelessWidget {
                 },
                 child: const Text('NO'),
               ),
-              const SizedBox(height: 12),
               const Text(
                 'This confirmation does not verify the APK source.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white54, fontSize: 11),
+                style: TextStyle(
+                  color: Colors.white54,
+                  fontSize: 11,
+                ),
               ),
             ],
           ),
@@ -125,7 +128,7 @@ class StartupPage extends StatelessWidget {
   }
 }
 
-// WARNING
+// WARNING PAGE
 class WarningPage extends StatelessWidget {
   const WarningPage({super.key});
 
@@ -138,7 +141,11 @@ class WarningPage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.warning_amber, color: urclaimRed, size: 85),
+              const Icon(
+                Icons.warning_amber,
+                color: urclaimRed,
+                size: 85,
+              ),
               const SizedBox(height: 20),
               const Text(
                 'UNOFFICIAL DOWNLOAD',
@@ -150,7 +157,8 @@ class WarningPage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const Text(
-                'Make sure you download URCLAIM from its official website. Unofficial APK files may be unsafe.',
+                'Download URCLAIM only from its official website. '
+                'Unofficial APK files may be unsafe.',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
@@ -173,7 +181,7 @@ class WarningPage extends StatelessWidget {
   }
 }
 
-// WELCOME
+// WELCOME PAGE
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
 
@@ -185,7 +193,10 @@ class WelcomePage extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF35000D), Color(0xFF101010)],
+            colors: [
+              Color(0xFF35000D),
+              Color(0xFF101010),
+            ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -193,12 +204,19 @@ class WelcomePage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.extension, size: 95, color: urclaimRed),
+            const Icon(
+              Icons.extension,
+              size: 95,
+              color: urclaimRed,
+            ),
             const SizedBox(height: 24),
             const Text(
               'WELCOME TO URCLAIM!',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 12),
             const Text(
@@ -217,11 +235,6 @@ class WelcomePage extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: urclaimRed,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.all(16),
-                ),
                 onPressed: () {
                   Navigator.pushReplacement(
                     context,
@@ -240,7 +253,7 @@ class WelcomePage extends StatelessWidget {
   }
 }
 
-// DASHBOARD
+// MAIN DASHBOARD
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
@@ -274,7 +287,9 @@ class _DashboardPageState extends State<DashboardPage> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('EVERYTHING IS ALL RIGHT!'),
-        content: const Text('Do you want to leave URCLAIM LAUNCHER?'),
+        content: const Text(
+          'Do you want to leave URCLAIM LAUNCHER?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
@@ -283,7 +298,10 @@ class _DashboardPageState extends State<DashboardPage> {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(dialogContext);
-              showMessage(context, 'You can now close the app.');
+              showMessage(
+                context,
+                'You can now close the app.',
+              );
             },
             child: const Text('EXIT'),
           ),
@@ -298,7 +316,9 @@ class _DashboardPageState extends State<DashboardPage> {
       appBar: AppBar(
         title: Text(
           titles[selectedIndex],
-          style: const TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         actions: [
           IconButton(
@@ -314,7 +334,9 @@ class _DashboardPageState extends State<DashboardPage> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) {
-          setState(() => selectedIndex = index);
+          setState(() {
+            selectedIndex = index;
+          });
         },
         destinations: const [
           NavigationDestination(
@@ -347,12 +369,13 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 }
 
-// HOME
+// HOME PAGE
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   Future<void> openGame(BuildContext context) async {
     final opened = await launchGeometryDash();
+
     if (!context.mounted) return;
 
     showMessage(
@@ -380,7 +403,10 @@ class HomePage extends StatelessWidget {
             children: [
               Text(
                 'URCLAIM LAUNCHER',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               SizedBox(height: 8),
               Text('Your Geometry Dash modding workspace.'),
@@ -398,7 +424,10 @@ class HomePage extends StatelessWidget {
         const SizedBox(height: 24),
         const Text(
           'PLAY GEOMETRY DASH',
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         Card(
           child: Padding(
@@ -415,7 +444,10 @@ class HomePage extends StatelessWidget {
                 ),
                 const Text(
                   'GEOMETRY DASH',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
@@ -446,7 +478,10 @@ class HomePage extends StatelessWidget {
         const SizedBox(height: 16),
         const Text(
           'Mod installation and loading are not connected yet.',
-          style: TextStyle(color: Colors.white54, fontSize: 12),
+          style: TextStyle(
+            color: Colors.white54,
+            fontSize: 12,
+          ),
         ),
       ],
     );
@@ -469,7 +504,11 @@ class FeatureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        leading: Icon(icon, color: urclaimRed, size: 32),
+        leading: Icon(
+          icon,
+          color: urclaimRed,
+          size: 32,
+        ),
         title: Text(title),
         subtitle: Text(description),
       ),
@@ -531,23 +570,25 @@ class _ModStorePageState extends State<ModStorePage> {
               ? const Center(child: Text('No mods found.'))
               : ListView.builder(
                   itemCount: results.length,
-                  itemBuilder: (context, index) => Card(
-                    child: ListTile(
-                      leading: const Icon(
-                        Icons.extension,
-                        color: urclaimRed,
+                  itemBuilder: (context, index) {
+                    return Card(
+                      child: ListTile(
+                        leading: const Icon(
+                          Icons.extension,
+                          color: urclaimRed,
+                        ),
+                        title: Text(results[index]),
+                        subtitle: const Text('Demo listing'),
+                        trailing: const Icon(Icons.info_outline),
+                        onTap: () {
+                          showMessage(
+                            context,
+                            'Demo listing. Downloads are not connected.',
+                          );
+                        },
                       ),
-                      title: Text(results[index]),
-                      subtitle: const Text('Demo listing'),
-                      trailing: const Icon(Icons.info_outline),
-                      onTap: () {
-                        showMessage(
-                          context,
-                          'This is a demo. Mod downloads are not connected.',
-                        );
-                      },
-                    ),
-                  ),
+                    );
+                  },
                 ),
         ),
       ],
@@ -565,6 +606,7 @@ class AICreatorPage extends StatefulWidget {
 
 class _AICreatorPageState extends State<AICreatorPage> {
   final controller = TextEditingController();
+
   String result = 'Your mod idea will appear here.';
 
   @override
@@ -593,12 +635,19 @@ class _AICreatorPageState extends State<AICreatorPage> {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Icon(Icons.auto_awesome, color: urclaimRed, size: 75),
+        const Icon(
+          Icons.auto_awesome,
+          color: urclaimRed,
+          size: 75,
+        ),
         const SizedBox(height: 12),
         const Text(
           'URCLAIM AI CREATOR',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 23,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 12),
         const Text(
@@ -623,7 +672,10 @@ class _AICreatorPageState extends State<AICreatorPage> {
         const SizedBox(height: 24),
         const Text(
           'RESULT',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 10),
         Card(
@@ -637,8 +689,7 @@ class _AICreatorPageState extends State<AICreatorPage> {
   }
 }
 
-
- // MY MODS
+// MY MODS
 class MyModsPage extends StatelessWidget {
   const MyModsPage({super.key});
 
@@ -647,17 +698,27 @@ class MyModsPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Icon(Icons.extension, color: urclaimRed, size: 75),
+        const Icon(
+          Icons.extension,
+          color: urclaimRed,
+          size: 75,
+        ),
         const SizedBox(height: 16),
         const Text(
           'MY MODS',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 20),
         Card(
           child: ListTile(
-            leading: const Icon(Icons.extension, color: urclaimRed),
+            leading: const Icon(
+              Icons.extension,
+              color: urclaimRed,
+            ),
             title: const Text('No installed mods yet'),
             subtitle: const Text(
               'Installed mods will appear here when installation is implemented.',
@@ -678,172 +739,23 @@ class CommunityPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Icon(Icons.people, color: urclaimRed, size: 75),
+        const Icon(
+          Icons.people,
+          color: urclaimRed,
+          size: 75,
+        ),
         const SizedBox(height: 16),
         const Text(
           'URCLAIM COMMUNITY',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 23,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 20),
         Card(
           child: ListTile(
-            leading: const Icon(Icons.forum, color: urclaimRed),
-            title: const Text('Community'),
-            subtitle: const Text(
-              'Community posts and chat are not connected yet.',
-            ),
-          ),
-        ),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.campaign, color: urclaimRed),
-            title: const Text('Announcements'),
-            subtitle: const Text('Updates will appear here.'),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ACCOUNT
-class AccountPage extends StatelessWidget {
-  const AccountPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Icon(Icons.account_circle, color: urclaimRed, size: 85),
-        const SizedBox(height: 16),
-        const Text(
-          'URCLAIM ACCOUNT',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 20),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.person, color: urclaimRed),
-            title: const Text('Guest Account'),
-            subtitle: const Text('Account login is not connected yet.'),
-          ),
-        ),
-        Card(
-          child: ListTile(
-
- // MY MODS
-class MyModsPage extends StatelessWidget {
-  const MyModsPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Icon(Icons.extension, color: urclaimRed, size: 75),
-        const SizedBox(height: 16),
-        const Text(
-          'MY MODS',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 20),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.extension, color: urclaimRed),
-            title: const Text('No installed mods yet'),
-            subtitle: const Text(
-              'Installed mods will appear here when installation is implemented.',
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// COMMUNITY
-class CommunityPage extends StatelessWidget {
-  const CommunityPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Icon(Icons.people, color: urclaimRed, size: 75),
-        const SizedBox(height: 16),
-        const Text(
-          'URCLAIM COMMUNITY',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 20),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.forum, color: urclaimRed),
-            title: const Text('Community'),
-            subtitle: const Text(
-              'Community posts and chat are not connected yet.',
-            ),
-          ),
-        ),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.campaign, color: urclaimRed),
-            title: const Text('Announcements'),
-            subtitle: const Text('Updates will appear here.'),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ACCOUNT
-class AccountPage extends StatelessWidget {
-  const AccountPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Icon(Icons.account_circle, color: urclaimRed, size: 85),
-        const SizedBox(height: 16),
-        const Text(
-          'URCLAIM ACCOUNT',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 20),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.person, color: urclaimRed),
-            title: const Text('Guest Account'),
-            subtitle: const Text('Account login is not connected yet.'),
-          ),
-        ),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.info_outline, color: urclaimRed),
-            title: const Text('About URCLAIM'),
-            subtitle: const Text(
-              'URCLAIM LAUNCHER is an independent project.',
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        const Text(
-          'URCLAIM is not affiliated with or endorsed by Geometry Dash or Geode.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white54, fontSize: 12),
-        ),
-      ],
-    );
-  }
-}
-            
+            leading: const Icon(
+              Icons.forum,
+         
