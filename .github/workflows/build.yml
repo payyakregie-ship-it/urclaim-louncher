@@ -7,6 +7,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,7 +28,15 @@ jobs:
         run: flutter --version
 
       - name: Generate Android project files
-        run: flutter create --platforms=android .
+        run: flutter create . --platforms=android
+
+      - name: Verify Android Gradle files
+        run: |
+          test -f android/app/build.gradle || test -f android/app/build.gradle.kts
+          test -f android/settings.gradle || test -f android/settings.gradle.kts
+
+      - name: Clean project
+        run: flutter clean
 
       - name: Get dependencies
         run: flutter pub get
